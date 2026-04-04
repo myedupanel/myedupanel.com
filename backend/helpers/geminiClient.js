@@ -1,11 +1,11 @@
 // File: backend/helpers/geminiClient.js
 
 // 1. Optional SDK import karein
-let GoogleGenAI;
+let GoogleGenerativeAI;
 try {
-    ({ GoogleGenAI } = require('@google/genai'));
+    ({ GoogleGenerativeAI } = require('@google/generative-ai'));
 } catch (error) {
-    console.warn('Gemini SDK not installed. AI features will be disabled. Install @google/genai to enable AI workflow.');
+    console.warn('Gemini SDK not installed. AI features will be disabled. Install @google/generative-ai to enable AI workflow.');
 }
 
 // 2. API Key ko Environment Variable se load karein (Secure!)
@@ -13,13 +13,13 @@ const GEMINI_API_KEY = process.env.GEMINI_API_KEY;
 
 // 3. Client ka instance banayein
 let ai = null;
-if (GEMINI_API_KEY && GoogleGenAI) {
-    ai = new GoogleGenAI({ apiKey: GEMINI_API_KEY });
+if (GEMINI_API_KEY && GoogleGenerativeAI) {
+    ai = new GoogleGenerativeAI({ apiKey: GEMINI_API_KEY });
 } else {
     if (!GEMINI_API_KEY) {
         console.error('CRITICAL: GEMINI_API_KEY is missing. AI features will be disabled.');
     } else {
-        console.error('CRITICAL: Google GenAI SDK not available. Install @google/genai.');
+        console.error('CRITICAL: Google Generative AI SDK not available. Install @google/generative-ai.');
     }
     ai = null;
 }
