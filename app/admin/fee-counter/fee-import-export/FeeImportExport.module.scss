@@ -113,7 +113,7 @@ $white: #ffffff;
              background-color: $primary-color;
              color: $white;
              font-weight: 600;
-             &:hover { background-color: darken($primary-color, 10%); }
+             &:hover { background-color: color.adjust($primary-color, $lightness: -10%); }
         }
     }
 }

@@ -130,10 +130,10 @@ $radius: 8px;
         text-transform: uppercase;
         display: inline-block;
         
-        &.statusPaid { background-color: lighten($secondary-color, 35%); color: darken($secondary-color, 10%); }
-        &.statusPending { background-color: lighten($warning-color, 30%); color: darken($warning-color, 10%); }
-        &.statusLate { background-color: lighten($danger-color, 40%); color: darken($danger-color, 10%); animation: flashRed 1.5s infinite; }
-        &.statusPartial { background-color: lighten($warning-color, 30%); color: darken($warning-color, 10%); }
+        &.statusPaid { background-color: color.adjust($secondary-color, $lightness: 35%); color: color.adjust($secondary-color, $lightness: -10%); }
+        &.statusPending { background-color: color.adjust($warning-color, $lightness: 30%); color: color.adjust($warning-color, $lightness: -10%); }
+        &.statusLate { background-color: color.adjust($danger-color, $lightness: 40%); color: color.adjust($danger-color, $lightness: -10%); animation: flashRed 1.5s infinite; }
+        &.statusPartial { background-color: color.adjust($warning-color, $lightness: 30%); color: color.adjust($warning-color, $lightness: -10%); }
     }
     @keyframes flashRed { 0% { box-shadow: 0 0 0 0 rgba($danger-color, 0.4); } 70% { box-shadow: 0 0 0 10px rgba($danger-color, 0); } 100% { box-shadow: 0 0 0 0 rgba($danger-color, 0); } }
 
@@ -161,7 +161,7 @@ $radius: 8px;
             background-color: $secondary-color;
             color: $white;
             border-color: $secondary-color;
-            &:hover { background-color: darken($secondary-color, 10%); }
+            &:hover { background-color: color.adjust($secondary-color, $lightness: -10%); }
         }
         .historyButton {
             border-color: $text-medium;
@@ -212,7 +212,7 @@ $radius: 8px;
 }
 .messageError {
     color: $danger-color;
-    border: 1px solid lighten($danger-color, 40%);
+    border: 1px solid color.adjust($danger-color, $lightness: 40%);
 }
 
 /* --- Responsive Adjustments --- */

@@ -96,7 +96,7 @@ $radius: 8px;
         display: flex;
         align-items: center;
         gap: 0.5rem;
-        &:hover { background-color: darken($primary-color, 10%); box-shadow: 0 4px 10px rgba($primary-color, 0.3); }
+        &:hover { background-color: color.adjust($primary-color, $lightness: -10%); box-shadow: 0 4px 10px rgba($primary-color, 0.3); }
     }
 }
 
@@ -175,9 +175,9 @@ $radius: 8px;
 
     .statusBadge {
         padding: 0.3rem 0.7rem; border-radius: 9999px; font-size: 0.8rem; font-weight: 600; text-transform: uppercase;
-        &.paid { background-color: lighten($success-color, 35%); color: darken($success-color, 10%); }
-        &.partial { background-color: lighten($warning-color, 30%); color: darken($warning-color, 10%); }
-        &.void { background-color: lighten($danger-color, 40%); color: darken($danger-color, 10%); }
+        &.paid { background-color: color.adjust($success-color, $lightness: 35%); color: color.adjust($success-color, $lightness: -10%); }
+        &.partial { background-color: color.adjust($warning-color, $lightness: 30%); color: color.adjust($warning-color, $lightness: -10%); }
+        &.void { background-color: color.adjust($danger-color, $lightness: 40%); color: color.adjust($danger-color, $lightness: -10%); }
     }
 
     .viewButton {
@@ -201,7 +201,7 @@ $radius: 8px;
 /* --- Mobile Modal Styles --- */
 .modalActionLink {
     display: block; width: 100%; padding: 1rem; margin-bottom: 0.5rem; background-color: $primary-color; color: $white; border-radius: $radius; font-weight: 600; text-decoration: none; text-align: center; transition: background-color 0.2s;
-    &:hover { background-color: darken($primary-color, 10%); }
+    &:hover { background-color: color.adjust($primary-color, $lightness: -10%); }
 }
 
 /* --- Modal Filters (Cleaned up for Search ONLY) --- */

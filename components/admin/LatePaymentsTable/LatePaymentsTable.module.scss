@@ -56,13 +56,13 @@ $radius: 8px;
         background-color: $secondary-color;
         color: $white;
         border-color: $secondary-color;
-        &:hover { background-color: darken($secondary-color, 10%); }
+        &:hover { background-color: color.adjust($secondary-color, $lightness: -10%); }
     }
     &.sendButton {
         background-color: $primary-color;
         color: $white;
         border-color: $primary-color;
-        &:hover { background-color: darken($primary-color, 10%); }
+        &:hover { background-color: color.adjust($primary-color, $lightness: -10%); }
     }
 }
 
@@ -132,7 +132,7 @@ $radius: 8px;
         border-radius: $radius;
         cursor: pointer;
         font-weight: 500;
-        &:hover { background-color: darken($primary-color, 10%); }
+        &:hover { background-color: color.adjust($primary-color, $lightness: -10%); }
     }
 }
 

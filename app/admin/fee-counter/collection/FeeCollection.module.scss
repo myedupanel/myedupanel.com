@@ -13,12 +13,12 @@ $error-bg: #fdecea;
 $error-text: #a94442;
 $warning-bg: #fffbe6;
 $warning-text: #8a6d3b;
-$pending-bg: lighten($secondary-color, 35%);
-$pending-text: darken($secondary-color, 20%);
+$pending-bg: color.adjust($secondary-color, $lightness: 35%);
+$pending-text: color.adjust($secondary-color, $lightness: -20%);
 $paid-bg: $success-bg;
 $paid-text: $success-text;
-$partial-bg: lighten($primary-color, 45%);
-$partial-text: darken($primary-color, 10%);
+$partial-bg: color.adjust($primary-color, $lightness: 45%);
+$partial-text: color.adjust($primary-color, $lightness: -10%);
 $failed-bg: $error-bg;
 $failed-text: $error-text;
 $box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
@@ -101,7 +101,7 @@ $white: #fff; // Added missing white variable for mobileHeaderBar
             transition: all 0.2s ease-in-out;
             &:hover { background-color: $background-light; color: $primary-color; }
             &.active {
-                background-color: lighten($primary-color, 45%);
+                background-color: color.adjust($primary-color, $lightness: 45%);
                 border-left-color: $primary-color;
                 color: $primary-color;
                 font-weight: 600;
@@ -173,7 +173,7 @@ $white: #fff; // Added missing white variable for mobileHeaderBar
             background: none; border: none; color: $text-light;
             cursor: pointer; font-size: 1.3em; padding: 5px; line-height: 1; // Align icon better
             &:hover:not(:disabled) { color: $primary-color; }
-            &:disabled { color: lighten($text-light, 20%); cursor: default; }
+            &:disabled { color: color.adjust($text-light, $lightness: 20%); cursor: default; }
             svg.spin { animation: spin 1s linear infinite; }
         }
         
@@ -202,7 +202,7 @@ $white: #fff; // Added missing white variable for mobileHeaderBar
 .placeholder { text-align: center; color: $text-light; font-style: italic; margin: 40px 0; }
 .errorMessage {
     text-align: center; color: $error-text; margin: 40px 0; font-weight: 500;
-    padding: 15px; background-color: $error-bg; border: 1px solid darken($error-bg, 10%); border-radius: $border-radius;
+    padding: 15px; background-color: $error-bg; border: 1px solid color.adjust($error-bg, $lightness: -10%); border-radius: $border-radius;
 }
 
 // --- Status Message (General Purpose - used for submit status) ---
@@ -211,15 +211,15 @@ $white: #fff; // Added missing white variable for mobileHeaderBar
     display: flex; align-items: center; justify-content: space-between; gap: 8px;
     font-size: 0.9em; border: 1px solid;
 
-    &.success { background-color: $success-bg; color: $success-text; border-color: darken($success-bg, 10%); }
-    &.error { background-color: $error-bg; color: $error-text; border-color: darken($error-bg, 10%); }
+    &.success { background-color: $success-bg; color: $success-text; border-color: color.adjust($success-bg, $lightness: -10%); }
+    &.error { background-color: $error-bg; color: $error-text; border-color: color.adjust($error-bg, $lightness: -10%); }
 
     .printButtonSmall {
-        background-color: darken($success-bg, 5%); color: $success-text;
-        border: 1px solid darken($success-bg, 15%); border-radius: 4px;
+        background-color: color.adjust($success-bg, $lightness: -5%); color: $success-text;
+        border: 1px solid color.adjust($success-bg, $lightness: -15%); border-radius: 4px;
         padding: 3px 8px; font-size: 0.85em; cursor: pointer;
         display: inline-flex; align-items: center; gap: 4px; margin-left: auto;
-        &:hover { background-color: darken($success-bg, 10%); }
+        &:hover { background-color: color.adjust($success-bg, $lightness: -10%); }
         svg { font-size: 1em; }
     }
 }
@@ -252,9 +252,9 @@ $white: #fff; // Added missing white variable for mobileHeaderBar
     transition: background-color 0.2s ease, border-color 0.2s ease;
 
     &.selectedForCollection {
-        background-color: lighten($primary-color, 48%); border-left: 4px solid $primary-color;
+        background-color: color.adjust($primary-color, $lightness: 48%); border-left: 4px solid $primary-color;
         padding-left: calc(20px - 4px);
-        box-shadow: 0 0 5px lighten($primary-color, 40%);
+        box-shadow: 0 0 5px color.adjust($primary-color, $lightness: 40%);
     }
 }
 .recordInfo {
@@ -274,15 +274,15 @@ $white: #fff; // Added missing white variable for mobileHeaderBar
     }
     .collectOfflineButton {
         background-color: #fff; color: $primary-color; border-color: $primary-color;
-        &:hover:not(:disabled) { background-color: lighten($primary-color, 48%); }
+        &:hover:not(:disabled) { background-color: color.adjust($primary-color, $lightness: 48%); }
         .selectedForCollection & { // Style when selected (becomes Cancel)
              background-color: #f0ad4e; color: #fff; border-color: #eea236;
-             &:hover:not(:disabled) { background-color: darken(#f0ad4e, 10%); }
+             &:hover:not(:disabled) { background-color: color.adjust(#f0ad4e, $lightness: -10%); }
         }
     }
     .payOnlineButton {
         background-color: $secondary-color; color: #fff; border-color: $secondary-color;
-        &:hover:not(:disabled) { background-color: darken($secondary-color, 10%); border-color: darken($secondary-color, 10%); }
+        &:hover:not(:disabled) { background-color: color.adjust($secondary-color, $lightness: -10%); border-color: color.adjust($secondary-color, $lightness: -10%); }
     }
 }
 
@@ -313,7 +313,7 @@ $white: #fff; // Added missing white variable for mobileHeaderBar
     input[type="number"], input[type="date"], textarea {
         width: 100%; padding: $input-padding; border: 1px solid $border-color;
         border-radius: $border-radius; font-size: 0.95em; box-sizing: border-box;
-        &:focus { outline: none; border-color: $primary-color; box-shadow: 0 0 0 2px lighten($primary-color, 40%); }
+        &:focus { outline: none; border-color: $primary-color; box-shadow: 0 0 0 2px color.adjust($primary-color, $lightness: 40%); }
     }
     textarea { resize: vertical; min-height: 50px; }
 }
@@ -326,9 +326,9 @@ $white: #fff; // Added missing white variable for mobileHeaderBar
     label { margin: 0; font-weight: normal; font-size: 0.85em; color: $text-color; cursor: pointer; }
     &:has(input[type="radio"]:checked) {
         border-color: $primary-color; box-shadow: 0 0 0 1px $primary-color;
-        background-color: lighten($primary-color, 49%);
+        background-color: color.adjust($primary-color, $lightness: 49%);
     }
-    &:hover { border-color: darken($border-color, 10%); }
+    &:hover { border-color: color.adjust($border-color, $lightness: -10%); }
 }
 .totalSection {
     display: flex; justify-content: space-between; align-items: center;
@@ -340,8 +340,8 @@ $white: #fff; // Added missing white variable for mobileHeaderBar
     width: 100%; padding: 10px 15px; background-color: $primary-color; color: #fff;
     border: none; border-radius: $border-radius; font-size: 0.95em; font-weight: 600;
     cursor: pointer; transition: background-color 0.2s ease;
-    &:hover:not(:disabled) { background-color: darken($primary-color, 10%); }
-    &:disabled { background-color: lighten($primary-color, 20%); cursor: not-allowed; opacity: 0.8; }
+    &:hover:not(:disabled) { background-color: color.adjust($primary-color, $lightness: -10%); }
+    &:disabled { background-color: color.adjust($primary-color, $lightness: 20%); cursor: not-allowed; opacity: 0.8; }
 }
 
 // --- History Tab Specific Styles ---
@@ -367,7 +367,7 @@ $white: #fff; // Added missing white variable for mobileHeaderBar
         border: 1px solid $border-color;
         border-radius: $border-radius 0 0 $border-radius; // Rounded left
         font-size: 0.95em;
-        &:focus { outline: none; border-color: $primary-color; box-shadow: 0 0 0 2px lighten($primary-color, 40%); z-index: 1; }
+        &:focus { outline: none; border-color: $primary-color; box-shadow: 0 0 0 2px color.adjust($primary-color, $lightness: 40%); z-index: 1; }
     }
     .filterButton { // Search button
         padding: $input-padding;
@@ -377,7 +377,7 @@ $white: #fff; // Added missing white variable for mobileHeaderBar
         border-radius: 0 $border-radius $border-radius 0; // Rounded right
         cursor: pointer;
         color: $text-light;
-        &:hover { background-color: darken($background-light, 3%); color: $primary-color; }
+        &:hover { background-color: color.adjust($background-light, $lightness: -3%); color: $primary-color; }
         svg { display: block; font-size: 1.1em; }
     }
 
@@ -393,7 +393,7 @@ $white: #fff; // Added missing white variable for mobileHeaderBar
         border-radius: $border-radius;
         font-size: 0.9em;
         background-color: #fff;
-         &:focus { outline: none; border-color: $primary-color; box-shadow: 0 0 0 2px lighten($primary-color, 40%); }
+         &:focus { outline: none; border-color: $primary-color; box-shadow: 0 0 0 2px color.adjust($primary-color, $lightness: 40%); }
     }
     .selectInput {
         min-width: 130px; // Ensure dropdowns have minimum width
@@ -414,12 +414,12 @@ $white: #fff; // Added missing white variable for mobileHeaderBar
     .applyFiltersButton {
         background-color: $primary-color;
         color: #fff;
-        &:hover:not(:disabled) { background-color: darken($primary-color, 10%); }
+        &:hover:not(:disabled) { background-color: color.adjust($primary-color, $lightness: -10%); }
     }
     .clearFiltersButton {
         background-color: $text-light;
         color: #fff;
-        &:hover:not(:disabled) { background-color: darken($text-light, 10%); }
+        &:hover:not(:disabled) { background-color: color.adjust($text-light, $lightness: -10%); }
     }
     button:disabled {
         opacity: 0.6; cursor: not-allowed;
@@ -458,7 +458,7 @@ $white: #fff; // Added missing white variable for mobileHeaderBar
         }
     }
     tr:nth-child(even) td {
-        background-color: lighten($background-light, 2%); // Subtle striping
+        background-color: color.adjust($background-light, $lightness: 2%); // Subtle striping
     }
 }
 
@@ -476,7 +476,7 @@ $white: #fff; // Added missing white variable for mobileHeaderBar
     gap: 4px;
     transition: all 0.2s ease;
     svg { font-size: 0.9em; }
-    &:hover { background-color: $background-light; border-color: darken($border-color, 10%); }
+    &:hover { background-color: $background-light; border-color: color.adjust($border-color, $lightness: -10%); }
 }
 
 // Status Badges
@@ -569,7 +569,7 @@ $white: #fff; // Added missing white variable for mobileHeaderBar
         transition: all 0.2s;
         
         &:hover {
-            background-color: lighten($primary-color, 45%);
+            background-color: color.adjust($primary-color, $lightness: 45%);
             color: $primary-color;
         }
         &.active {

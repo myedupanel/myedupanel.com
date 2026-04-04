@@ -84,16 +84,16 @@ $radius: 8px;
         transition: all 0.2s ease;
 
         &.cleared {
-            background-color: lighten($success-color, 35%);
-            color: darken($success-color, 10%);
-            border-color: lighten($success-color, 20%);
+            background-color: color.adjust($success-color, $lightness: 35%);
+            color: color.adjust($success-color, $lightness: -10%);
+            border-color: color.adjust($success-color, $lightness: 20%);
             &:hover { background-color: $success-color; color: $white; }
         }
 
         &.bounced {
-            background-color: lighten($danger-color, 40%);
-            color: darken($danger-color, 10%);
-            border-color: lighten($danger-color, 20%);
+            background-color: color.adjust($danger-color, $lightness: 40%);
+            color: color.adjust($danger-color, $lightness: -10%);
+            border-color: color.adjust($danger-color, $lightness: 20%);
             &:hover { background-color: $danger-color; color: $white; }
         }
     }
