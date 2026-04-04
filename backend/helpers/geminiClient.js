@@ -1,19 +1,27 @@
 // File: backend/helpers/geminiClient.js
 
-// 1. Zaroori SDK import karein
-const { GoogleGenAI } = require('@google/genai');
+// 1. Optional SDK import karein
+let GoogleGenAI;
+try {
+    ({ GoogleGenAI } = require('@google/genai'));
+} catch (error) {
+    console.warn('Gemini SDK not installed. AI features will be disabled. Install @google/genai to enable AI workflow.');
+}
 
 // 2. API Key ko Environment Variable se load karein (Secure!)
-const GEMINI_API_KEY = process.env.GEMINI_API_KEY; 
+const GEMINI_API_KEY = process.env.GEMINI_API_KEY;
 
 // 3. Client ka instance banayein
-let ai;
-if (GEMINI_API_KEY) {
+let ai = null;
+if (GEMINI_API_KEY && GoogleGenAI) {
     ai = new GoogleGenAI({ apiKey: GEMINI_API_KEY });
 } else {
-    // Agar key nahi mili, toh server ko fail nahi karenge, bas AI function ko disable kar denge
-    console.error("CRITICAL: GEMINI_API_KEY is missing. AI features will be disabled.");
-    ai = null; 
+    if (!GEMINI_API_KEY) {
+        console.error('CRITICAL: GEMINI_API_KEY is missing. AI features will be disabled.');
+    } else {
+        console.error('CRITICAL: Google GenAI SDK not available. Install @google/genai.');
+    }
+    ai = null;
 }
 
 const MODEL_NAME = "gemini-2.5-flash"; // Fast and reliable model
