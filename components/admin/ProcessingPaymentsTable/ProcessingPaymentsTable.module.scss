@@ -1,4 +1,4 @@
-/* --- Variables (Consistent with StudentFeeRecords.module.scss) --- */
+// ... rest of your code* --- Variables (Consistent with StudentFeeRecords.module.scss) --- */
 $primary-color: #4F46E5; // Indigo
 $success-color: #10B981; // Green
 $warning-color: #F59E0B; // Orange (Pending)
@@ -9,12 +9,7 @@ $border-color: #E5E7EB;
 $background-light: #F9FAFB;
 $white: #FFFFFF;
 $radius: 8px;
-
-.container {
-    padding: 0;
-}
-
-/* --- Info Box --- */
+@use "sass:color";
 .infoBox {
     display: flex;
     align-items: flex-start;
@@ -26,8 +21,7 @@ $radius: 8px;
     border-radius: $radius;
     margin-bottom: 1.5rem;
     border: 1px solid #ffe0b2;
-
-    svg { 
+    svg {
         color: $warning-color; // Icon color
         font-size: 1.25rem;
         flex-shrink: 0;
@@ -38,68 +32,63 @@ $radius: 8px;
     }
 }
 
+
 /* --- Table Styles --- */
+
 .tableWrapper {
     overflow-x: auto;
     background-color: $white;
     border-radius: $radius;
-    box-shadow: 0 5px 10px rgba(0,0,0,0.05);
+    box-shadow: 0 5px 10px rgba(0, 0, 0, 0.05);
 }
 
 .table {
     width: 100%;
     border-collapse: collapse;
     min-width: 800px;
-
-    th, td {
+    th,
+    td {
         padding: 1rem 1.25rem;
         text-align: left;
         border-bottom: 1px solid $border-color;
         font-size: 0.95rem;
     }
-
     th {
         background-color: $background-light;
         font-weight: 600;
         color: $text-dark;
     }
-    
     tbody tr:hover {
         background-color: color.adjust($background-light, $lightness: 1%);
     }
-
     .classInfo {
         font-size: 0.85rem;
         color: $text-medium;
         margin-left: 0.4rem;
     }
-
     .amountCol {
         font-weight: 600;
         color: $text-dark;
     }
-
     /* --- Status Badges --- */
-    .statusPending, .statusFailed {
+    .statusPending,
+    .statusFailed {
         padding: 0.3rem 0.6rem;
         border-radius: 4px;
         font-weight: 600;
         font-size: 0.8rem;
         display: inline-block;
-        
         // Failed Status (Red)
         &.statusFailed {
             background-color: color.adjust($danger-color, $lightness: 35%);
             color: color.adjust($danger-color, $lightness: -10%);
         }
-
         // Pending Status (Orange/Yellow)
         &.statusPending {
             background-color: color.adjust($warning-color, $lightness: 30%);
             color: color.adjust($warning-color, $lightness: -10%);
         }
     }
-
     .actionButton {
         background-color: $primary-color;
         color: $white;
@@ -109,7 +98,6 @@ $radius: 8px;
         font-weight: 500;
         cursor: pointer;
         transition: all 0.2s ease;
-        
         &:hover {
             background-color: color.adjust($primary-color, $lightness: -10%);
         }
@@ -122,7 +110,9 @@ $radius: 8px;
     color: $text-medium;
 }
 
+
 /* --- Pagination Styles --- */
+
 .pagination {
     display: flex;
     justify-content: flex-end;
@@ -130,7 +120,6 @@ $radius: 8px;
     gap: 1rem;
     padding: 1rem 0;
     margin-top: 1rem;
-
     button {
         background: $primary-color;
         color: $white;
@@ -142,7 +131,6 @@ $radius: 8px;
         display: flex;
         align-items: center;
         gap: 0.4rem;
-
         &:disabled {
             background: $border-color;
             color: $text-medium;
@@ -155,7 +143,8 @@ $radius: 8px;
     }
 }
 
-.message, .messageError {
+.message,
+.messageError {
     padding: 2rem;
     text-align: center;
     font-size: 1.1rem;
@@ -163,6 +152,7 @@ $radius: 8px;
     background: $white;
     border-radius: $radius;
 }
+
 .messageError {
     color: $danger-color;
     border: 1px solid color.adjust($danger-color, $lightness: 40%);

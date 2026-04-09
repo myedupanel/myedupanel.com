@@ -1,4 +1,3 @@
-/* --- 1. Variables and Design System (Professional Look) --- */
 $primary-color: #4F46E5; // Indigo/Violet
 $secondary-color: #10B981; // Green for success
 $warning-color: #F59E0B; // Orange for pending/partial
@@ -9,12 +8,7 @@ $border-color: #E5E7EB;
 $background-light: #F9FAFB;
 $white: #FFFFFF;
 $radius: 8px;
-
-.container {
-    padding: 1.5rem;
-}
-
-/* --- 2. Filter Bar (No major change, just integrated) --- */
+@use "sass:color";
 .filterBar {
     display: flex;
     gap: 1rem;
@@ -22,8 +16,7 @@ $radius: 8px;
     background: $white;
     padding: 1rem;
     border-radius: $radius;
-    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
-
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
     .searchBar {
         flex-grow: 1;
         display: flex;
@@ -33,9 +26,9 @@ $radius: 8px;
         border-radius: $radius;
         padding: 0 0.75rem;
         transition: border-color 0.3s;
-
-        svg { color: $text-medium; }
-        
+        svg {
+            color: $text-medium;
+        }
         input {
             width: 100%;
             border: none;
@@ -45,13 +38,11 @@ $radius: 8px;
             font-size: 1rem;
             color: $text-dark;
         }
-
         &:focus-within {
             border-color: $primary-color;
             box-shadow: 0 0 0 1px $primary-color;
         }
     }
-
     .statusSelect {
         padding: 0.7rem 1rem;
         border: 1px solid $border-color;
@@ -62,18 +53,19 @@ $radius: 8px;
     }
 }
 
+
 /* --- 3. Table & Wrapper Styles --- */
+
 .tableWrapper {
     overflow-x: auto;
     background-color: $white;
     border-radius: $radius;
-    box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1), 0 4px 6px -2px rgba(0,0,0,0.05);
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
 }
 
 .table {
     width: 100%;
     border-collapse: collapse;
-
     thead {
         background-color: $background-light;
         th {
@@ -86,13 +78,16 @@ $radius: 8px;
             white-space: nowrap;
         }
     }
-
     tbody {
         tr {
             border-bottom: 1px solid $border-color;
             transition: background-color 0.15s ease;
-            &:last-child { border-bottom: none; }
-            &:hover { background-color: $background-light; }
+            &:last-child {
+                border-bottom: none;
+            }
+            &:hover {
+                background-color: $background-light;
+            }
         }
         td {
             padding: 1rem 0.75rem;
@@ -100,27 +95,32 @@ $radius: 8px;
             font-size: 0.95rem;
         }
     }
-
     /* --- Data Styles --- */
     .nameLink {
         color: $primary-color;
         text-decoration: none;
         font-weight: 600;
-        &:hover { text-decoration: underline; }
+        &:hover {
+            text-decoration: underline;
+        }
     }
     .rollNo {
         font-size: 0.85rem;
         color: $text-medium;
         margin-left: 0.4rem;
     }
-    .paidAmount, .balanceAmount {
+    .paidAmount,
+    .balanceAmount {
         font-weight: 600;
         text-align: right;
         padding-right: 1.5rem;
     }
-    .paidAmount { color: $secondary-color; }
-    .balanceAmount { color: $danger-color; }
-    
+    .paidAmount {
+        color: $secondary-color;
+    }
+    .balanceAmount {
+        color: $danger-color;
+    }
     /* --- Status Badges --- */
     .statusBadge {
         padding: 0.3rem 0.7rem;
@@ -129,14 +129,35 @@ $radius: 8px;
         font-weight: 700;
         text-transform: uppercase;
         display: inline-block;
-        
-        &.statusPaid { background-color: color.adjust($secondary-color, $lightness: 35%); color: color.adjust($secondary-color, $lightness: -10%); }
-        &.statusPending { background-color: color.adjust($warning-color, $lightness: 30%); color: color.adjust($warning-color, $lightness: -10%); }
-        &.statusLate { background-color: color.adjust($danger-color, $lightness: 40%); color: color.adjust($danger-color, $lightness: -10%); animation: flashRed 1.5s infinite; }
-        &.statusPartial { background-color: color.adjust($warning-color, $lightness: 30%); color: color.adjust($warning-color, $lightness: -10%); }
+        &.statusPaid {
+            background-color: color.adjust($secondary-color, $lightness: 35%);
+            color: color.adjust($secondary-color, $lightness: -10%);
+        }
+        &.statusPending {
+            background-color: color.adjust($warning-color, $lightness: 30%);
+            color: color.adjust($warning-color, $lightness: -10%);
+        }
+        &.statusLate {
+            background-color: color.adjust($danger-color, $lightness: 40%);
+            color: color.adjust($danger-color, $lightness: -10%);
+            animation: flashRed 1.5s infinite;
+        }
+        &.statusPartial {
+            background-color: color.adjust($warning-color, $lightness: 30%);
+            color: color.adjust($warning-color, $lightness: -10%);
+        }
     }
-    @keyframes flashRed { 0% { box-shadow: 0 0 0 0 rgba($danger-color, 0.4); } 70% { box-shadow: 0 0 0 10px rgba($danger-color, 0); } 100% { box-shadow: 0 0 0 0 rgba($danger-color, 0); } }
-
+    @keyframes flashRed {
+        0% {
+            box-shadow: 0 0 0 0 rgba($danger-color, 0.4);
+        }
+        70% {
+            box-shadow: 0 0 0 10px rgba($danger-color, 0);
+        }
+        100% {
+            box-shadow: 0 0 0 0 rgba($danger-color, 0);
+        }
+    }
     /* --- Action Buttons --- */
     .actionCell {
         white-space: nowrap;
@@ -151,7 +172,6 @@ $radius: 8px;
             cursor: pointer;
             transition: all 0.2s ease;
             margin-right: 0.5rem;
-
             &:hover {
                 background-color: $primary-color;
                 color: $white;
@@ -161,24 +181,31 @@ $radius: 8px;
             background-color: $secondary-color;
             color: $white;
             border-color: $secondary-color;
-            &:hover { background-color: color.adjust($secondary-color, $lightness: -10%); }
+            &:hover {
+                background-color: color.adjust($secondary-color, $lightness: -10%);
+            }
         }
         .historyButton {
             border-color: $text-medium;
             color: $text-medium;
-            &:hover { background-color: $text-medium; color: $white; border-color: $text-medium; }
+            &:hover {
+                background-color: $text-medium;
+                color: $white;
+                border-color: $text-medium;
+            }
         }
     }
 }
 
+
 /* --- 4. Pagination & Message Styles --- */
+
 .pagination {
     display: flex;
     justify-content: space-between;
     align-items: center;
     padding: 1rem 0;
     margin-top: 1rem;
-    
     button {
         background: $primary-color;
         color: $white;
@@ -190,7 +217,6 @@ $radius: 8px;
         display: flex;
         align-items: center;
         gap: 0.4rem;
-
         &:disabled {
             background: $border-color;
             color: $text-medium;
@@ -202,7 +228,9 @@ $radius: 8px;
         color: $text-dark;
     }
 }
-.message, .messageError {
+
+.message,
+.messageError {
     padding: 2rem;
     text-align: center;
     font-size: 1.1rem;
@@ -210,17 +238,20 @@ $radius: 8px;
     background: $white;
     border-radius: $radius;
 }
+
 .messageError {
     color: $danger-color;
     border: 1px solid color.adjust($danger-color, $lightness: 40%);
 }
 
+
 /* --- Responsive Adjustments --- */
+
 @media (max-width: 768px) {
     .filterBar {
         flex-direction: column;
-        
-        .searchBar, .statusSelect {
+        .searchBar,
+        .statusSelect {
             width: 100%;
         }
     }
@@ -228,7 +259,8 @@ $radius: 8px;
         overflow-x: scroll;
     }
     .table {
-        min-width: 900px; /* Table ko scrollable banane ke liye */
+        min-width: 900px;
+        /* Table ko scrollable banane ke liye */
     }
     .pagination {
         flex-direction: column;
