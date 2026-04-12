@@ -736,7 +736,7 @@ model Plan {
   @@index([isActive])
 }
 
-<<<<<<< HEAD
+
 // 28. Notification Model (Communication notifications)
 model Notification {
   id         Int      @id @default(autoincrement())
@@ -798,7 +798,7 @@ model UserPreference {
   
   @@unique([userId, key])
   @@index([userId])
-=======
+
 // ===================================
 // === ACADEMIC YEAR MODEL (NEW) ===
 // ===================================

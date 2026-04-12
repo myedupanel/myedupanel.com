@@ -1,34 +1,30 @@
-// backend/routes/user.js
 const express = require('express');
+const { PrismaClient } = require('@prisma/client');
+const prisma = new PrismaClient();
 const router = express.Router();
-const { authMiddleware } = require('../middleware/authMiddleware'); // authMiddleware import karein
 
-// User controller se updated functions import karein
-const {
-    getUserProfile,       // '/me' route ke liye
-    updateUserProfile,    // '/profile' PUT route ke liye
-    updateUserPassword    // '/password' PUT route ke liye
-    // updateSchoolName function shayad ab alag se zaroori nahi hai agar profile update mein handle ho raha hai
-    // Agar alag se chahiye toh usse bhi import karein
-} = require('../controllers/userController');
+router.post('/login', async (req, res) => {
+  const { email, password } = req.body;
 
-// @route   GET /api/users/me
-// @desc    Get current user's profile
-// @access  Private
-router.get('/me', authMiddleware, getUserProfile);
+  try {
+    // युजर ईमेलने शोधा
+    const user = await prisma.user.findUnique({
+      where: { email: email }
+    });
 
-// @route   PUT /api/users/profile
-// @desc    Update current user's profile (name, maybe email)
-// @access  Private
-router.put('/profile', authMiddleware, updateUserProfile);
+    if (!user) {
+      return res.status(401).json({ error: "युजर सापडला नाही!" });
+    }
 
-// @route   PUT /api/users/password
-// @desc    Update current user's password
-// @access  Private
-router.put('/password', authMiddleware, updateUserPassword);
+    // पासवर्ड चेक करा (जर प्लेन टेक्स्ट असेल तर, अन्यथा bcrypt वापरा)
+    if (user.password !== password) {
+      return res.status(401).json({ error: "चुकीचा पासवर्ड!" });
+    }
 
-// Note: School name update logic admin ke profile update (admin.js route) mein handle ho raha tha.
-// Agar aapko /api/users/school-name route ki zaroorat hai, toh uske liye controller function banakar yahaan add kar sakte hain.
-// router.put('/school-name', authMiddleware, updateSchoolName); // Agar yeh function alag se implement kiya hai
-
-module.exports = router;
+    // लॉगिन यशस्वी
+    res.json({ message: "लॉगिन यशस्वी!", user });
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ error: "सर्व्हरमध्ये त्रुटी आली आहे." });
+  }
+});
